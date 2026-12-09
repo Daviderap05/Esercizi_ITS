@@ -1,3 +1,9 @@
 {
-  "java.project.sourcePaths": []
+  "java.project.sourcePaths": [],
+  "java.jdt.ls.java.home": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2",
+  "maven.executable.path": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/apache-maven-3.9.16/bin/mvn",
+  "terminal.integrated.env.linux": {
+    "JAVA_HOME": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2",
+    "PATH": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2/bin:/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/apache-maven-3.9.16/bin:${env:PATH}"
+  }
 }
