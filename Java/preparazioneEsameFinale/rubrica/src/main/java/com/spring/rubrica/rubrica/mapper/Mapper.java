@@ -1,5 +1,7 @@
 package com.spring.rubrica.rubrica.mapper;
 
+import java.util.ArrayList;
+
 import com.spring.rubrica.rubrica.dto.ContattoDTO;
 import com.spring.rubrica.rubrica.dto.RubricaDTO;
 import com.spring.rubrica.rubrica.entity.Contatto;
@@ -29,8 +31,9 @@ public class Mapper {
     }
 
     public static Rubrica daRubricaDTOARubrica(RubricaDTO dto) {
+        // ArrayList perché toList() restituisce una lista immodificabile e poi ci aggiungiamo contatti
         return new Rubrica(dto.getId(), dto.getProprietario(), dto.getAnnoCreazione(),
-                dto.getListaContatti().stream().map(Mapper::daContattoDTOAContatto).toList());
+                new ArrayList<>(dto.getListaContatti().stream().map(Mapper::daContattoDTOAContatto).toList()));
     }
     
     public static RubricaDTO daRubricaARubricaDTO (Rubrica entity){

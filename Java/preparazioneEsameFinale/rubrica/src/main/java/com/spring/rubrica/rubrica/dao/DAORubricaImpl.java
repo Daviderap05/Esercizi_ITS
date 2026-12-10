@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.spring.rubrica.rubrica.entity.Contatto;
 import com.spring.rubrica.rubrica.entity.Rubrica;
 
-@Repository // serve metterlo per gestire la persistenza e serve per poter iniettare il dao
+@Repository // serve metterlo per gestire la persistenza e serve per poter iniettare il dao nella service
 public class DAORubricaImpl implements DAORubrica {
 
     // la "new" fa si che non si debba mettere nel costruttore
@@ -60,7 +60,7 @@ public class DAORubricaImpl implements DAORubrica {
                 .filter(
                         c -> c.getId() == idContatto)
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("é null T_T"));
+                .orElseThrow(() -> new RuntimeException("è null T_T"));
 
         rubrica.getListaContatti().remove(contatto);
         return contatto;
