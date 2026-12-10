@@ -16,4 +16,10 @@ public interface RubricaService {
 
     // quando aggiungi una rubrica serve l'id della stessa
     public RubricaDTO carica(int idRubrica, ContattoDTO contattoDTO);
+
+    public ContattoDTO cercaContattoPerId(int idRubrica, int idContatto);
+
+    public ContattoDTO modificaNumeroTelefono(int idRubrica, int idContatto, String numeroTelefono);
+
+    public ContattoDTO eliminaContatto(int idRubrica, int idContatto);
 }

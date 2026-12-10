@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.spring.rubrica.rubrica.dao.DAORubrica;
 import com.spring.rubrica.rubrica.dto.ContattoDTO;
 import com.spring.rubrica.rubrica.dto.RubricaDTO;
+import com.spring.rubrica.rubrica.entity.Contatto;
 import com.spring.rubrica.rubrica.entity.Rubrica;
 import com.spring.rubrica.rubrica.mapper.Mapper;
 
@@ -56,5 +57,37 @@ public class ServiceImpl implements RubricaService{
 
         return listaRubriche.stream().map(Mapper::daRubricaARubricaDTO).toList();
     }
-    
+
+    @Override
+    public ContattoDTO cercaContattoPerId(int idRubrica, int idContatto) {
+        Rubrica rubrica = dao.selectById(idRubrica);
+
+        Contatto contatto = rubrica.getListaContatti().stream().filter(c -> c.getId() == idContatto).findFirst()
+                .orElseThrow(() -> new RuntimeException("Errore"));
+        
+       return Mapper.daContattoAContattoDTO(contatto);
+    }
+
+    @Override
+    public ContattoDTO eliminaContatto(int idRubrica, int idContatto) {
+        Rubrica rubrica = dao.selectById(idRubrica);
+
+        Contatto contatto = rubrica.getListaContatti().stream().filter(c -> c.getId() == idContatto).findFirst()
+                .orElseThrow(() -> new RuntimeException("Errore, contatto con id: " + idContatto + " non è presente."));
+        
+        rubrica.getListaContatti().remove(contatto);
+        return Mapper.daContattoAContattoDTO(contatto);
+
+    }
+
+    @Override
+    public ContattoDTO modificaNumeroTelefono(int idRubrica, int idContatto, String numeroTelefono) {
+        Rubrica rubrica = dao.selectById(idRubrica);
+
+        Contatto contatto = rubrica.getListaContatti().stream().filter(c -> c.getId() == idContatto).findFirst()
+                .orElseThrow(() -> new RuntimeException("Errore, contatto con id: " + idContatto + " non è presente."));
+
+        contatto.setNumero(numeroTelefono);
+        return Mapper.daContattoAContattoDTO(contatto);
+    }
 }
