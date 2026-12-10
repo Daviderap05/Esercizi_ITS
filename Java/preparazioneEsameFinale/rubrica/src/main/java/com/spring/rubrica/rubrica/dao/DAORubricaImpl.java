@@ -76,17 +76,4 @@ public class DAORubricaImpl implements DAORubrica {
             throw new RuntimeException("Già lo contiene");
         }
     }
-
-    @Override
-    public List<Contatto> selectAllCont(int idRubrica) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public Contatto selectContById(int idRubrica, int idContatto) {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
 }

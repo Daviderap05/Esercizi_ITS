@@ -3,7 +3,10 @@ package com.spring.rubrica.rubrica.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.spring.rubrica.rubrica.dto.ContattoDTO;
+import com.spring.rubrica.rubrica.dto.ErroreDTO;
 import com.spring.rubrica.rubrica.dto.RubricaDTO;
 import com.spring.rubrica.rubrica.service.RubricaService;
 
@@ -57,5 +61,14 @@ public class ControllerRubrica {
     @DeleteMapping(path = "/{idRubrica}/contatti/{idContatto}")
     public ContattoDTO eliminaContatto(@PathVariable int idRubrica, @PathVariable int idContatto) {
         return service.eliminaContatto(idRubrica, idContatto);
+    }
+
+
+    // Gestione degli errori
+    @ExceptionHandler
+    public ResponseEntity<ErroreDTO> gestioneErrori(RuntimeException ex) {
+        ErroreDTO dto = new ErroreDTO(ex.getMessage());
+        ResponseEntity<ErroreDTO> response = new ResponseEntity<ErroreDTO>(dto, HttpStatus.BAD_REQUEST);
+        return response;
     }
 }

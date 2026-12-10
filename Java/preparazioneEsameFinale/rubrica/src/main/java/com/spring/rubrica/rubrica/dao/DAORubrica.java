@@ -18,9 +18,5 @@ public interface DAORubrica {
 
     public void insertContact(int idRubrica, Contatto contatto);
 
-    public Contatto selectContById(int idRubrica, int idContatto);
-
-    public List<Contatto> selectAllCont(int idRubrica);
-
     public Contatto deleteCont(int idRubrica, int idContatto);
 }
