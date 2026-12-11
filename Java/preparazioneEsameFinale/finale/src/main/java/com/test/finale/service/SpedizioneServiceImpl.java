@@ -1,14 +1,21 @@
 package com.test.finale.service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Comparator;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.test.finale.dto.ColloDto;
 import com.test.finale.dto.SpedizioneDto;
+import com.test.finale.entities.Destinazione;
+import com.test.finale.entities.Spedizione;
 import com.test.finale.enums.Stato;
+import com.test.finale.mapper.MapperCollo;
+import com.test.finale.mapper.MapperSpedizione;
 import com.test.finale.repository.interfaces.DaoDestinazione;
 import com.test.finale.repository.interfaces.DaoSpedizione;
 import com.test.finale.service.interfaces.SpedizioneService;
@@ -24,37 +31,101 @@ public class SpedizioneServiceImpl implements SpedizioneService {
 
     @Override
     public SpedizioneDto addCollo(Long idSpedizione, ColloDto colloDto) {
-        // TODO Auto-generated method stub
-        return null;
+
+        Spedizione spedizione = daoSped.selectById(idSpedizione);
+
+        if (spedizione.getStato() == Stato.CHIUSA) {
+            throw new RuntimeException("La spedizione risulta chiusa");
+        }
+
+        if (colloDto.getPeso() <= 0) { // è opzionale alla creazione del collo il check viene già fatto
+            throw new RuntimeException("Il peso è negativo o uguale a 0");
+        }
+
+        spedizione.getColli().add(MapperCollo.toEntity(colloDto));
+
+        return MapperSpedizione.toDto(spedizione);
     }
 
     @Override
     public SpedizioneDto close(Long idSpedizione) {
-        // TODO Auto-generated method stub
-        return null;
+        Spedizione spedizione = daoSped.selectById(idSpedizione);
+
+        if (spedizione.getColli().size() < 1) { // valido anche .getColli().isEmpty()
+            throw new RuntimeException("La spedizione non contiene colli");
+        }
+
+        /*
+         * if (spedizione.getStato() == Stato.CHIUSA) { è inutile se è già chiusa
+         * evitiamo il doppio return
+         * return MapperSpedizione.toDto(spedizione);
+         * }
+         */
+
+        spedizione.setStato(Stato.CHIUSA);
+        return MapperSpedizione.toDto(spedizione);
     }
 
     @Override
     public SpedizioneDto deleteSpedizione(Long idSpedizione) {
-        // TODO Auto-generated method stub
-        return null;
+        Spedizione spedizione = daoSped.selectById(idSpedizione);
+
+        if (spedizione.getStato() == Stato.CHIUSA) {
+            throw new RuntimeException("La spedizione è già conclusa");
+        }
+
+        daoSped.delete(idSpedizione);
+        return MapperSpedizione.toDto(spedizione);
     }
 
     @Override
     public SpedizioneDto open(Long idDestinazione) {
-        // TODO Auto-generated method stub
-        return null;
+
+        Destinazione destinazione = daoDest.selectById(idDestinazione);
+
+        Spedizione spedizione = new Spedizione(destinazione, new ArrayList<>());
+        SpedizioneDto spedizioneDto = MapperSpedizione.toDto(spedizione);
+
+        daoSped.create(spedizione);
+
+        return spedizioneDto;
     }
 
     @Override
     public Map<String, Long> recapSpedizione(Long idSpedizione) {
-        // TODO Auto-generated method stub
-        return null;
+        Spedizione spedizione = daoSped.selectById(idSpedizione);
+
+        // Il controllo è opzionale visto che il return gestisce già la lista vuota
+        // Il motivo è che size() e sum() danno già 0
+
+        /*
+         * if (spedizione.getColli().isEmpty()) {
+         * return new HashMap<>(Map.of("Id_Spedizione", idSpedizione, "Num_Colli", 0L,
+         * "Peso", 0L));
+         * }
+         */
+
+        return new HashMap<>(Map.of( // si può scrivere anche direttamente "return Map.of (...)" lasciandola
+                                     // immutabile (nessuno la modifica)
+                "Id_Spedizione", idSpedizione,
+                "Num_Colli", (long) spedizione.getColli().size(),
+                "Peso", spedizione.getColli().stream().mapToLong(collo -> collo.getPeso()).sum())
+
+        // "mapToLong" ci evita la conversione e ci permette di usare .sum() che
+        // funziona solo sui primitivi
+        // Per stringere ancora si può scrivere .mapToLong(Collo::getPeso) aggiungendo
+        // il giusto import
+        );
     }
 
     @Override
     public List<SpedizioneDto> selectSpedizioniConStato(Stato stato) {
-        // TODO Auto-generated method stub
-        return null;
+        // List<Spedizione> spedizioni = daoSped.selectAll();
+
+        return daoSped.selectAll().stream()
+                .filter(s -> stato == null || s.getStato() == stato)    // prende anche null perché altrimenti non lascerebbe passare nessuna spedizione
+                .sorted(Comparator.comparing(Spedizione::getId))
+                .map(MapperSpedizione::toDto)
+                .toList();
     }
 }
