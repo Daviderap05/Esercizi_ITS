@@ -1,5 +1,8 @@
 package com.test.finale.mapper;
 
+import java.util.ArrayList;
+import java.util.stream.Collectors;
+
 import com.test.finale.dto.SpedizioneDto;
 import com.test.finale.entities.Spedizione;
 
@@ -8,7 +11,8 @@ public class MapperSpedizione {
         // List<ColloDto> listaColliDto = spedizioneDto.getColliDto();
 
         return new Spedizione(MapperDestinazione.toEntity(spedizioneDto.getDestinazioneDto()),
-                spedizioneDto.getColliDto().stream().map(MapperCollo::toEntity).toList());
+                spedizioneDto.getColliDto().stream().map(MapperCollo::toEntity)
+                        .collect(Collectors.toCollection(ArrayList::new)));
     }
 
     public static SpedizioneDto toDto(Spedizione spedizione) {
@@ -19,7 +23,9 @@ public class MapperSpedizione {
         spedizioneDto
                 .setDestinazioneDto(MapperDestinazione.toDto(spedizione.getDestinazione()));
 
-        spedizioneDto.setColliDto(spedizione.getColli().stream().map(MapperCollo::toDto).toList());
+        spedizioneDto.setColliDto(
+                spedizione.getColli().stream().map(MapperCollo::toDto)
+                        .collect(Collectors.toCollection(ArrayList::new)));
 
         spedizioneDto.setStato(spedizione.getStato());
 
