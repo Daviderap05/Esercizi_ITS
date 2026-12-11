@@ -7,7 +7,7 @@ import com.test.finale.enums.Stato;
 public class SpedizioneDto {
     private Long id;
 
-    private DestinazioneDto destinazione;
+    private DestinazioneDto destinazioneDto;
     private List<ColloDto> colliDto;
     
     private Stato stato;
@@ -24,15 +24,15 @@ public class SpedizioneDto {
     }
 
     public DestinazioneDto getDestinazioneDto() {
-        return destinazione;
+        return destinazioneDto;
     }
 
-    public void setDestinazioneDto(DestinazioneDto destinazione) {
-        this.destinazione = destinazione;
+    public void setDestinazioneDto(DestinazioneDto destinazioneDto) {
+        this.destinazioneDto = destinazioneDto;
     }
 
-    public String getStato() {
-        return stato.name();
+    public Stato getStato() {
+        return stato;
     }
 
     public void setStato(Stato stato) {
