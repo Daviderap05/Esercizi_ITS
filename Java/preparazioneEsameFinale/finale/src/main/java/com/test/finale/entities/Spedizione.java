@@ -13,7 +13,7 @@ public class Spedizione {
     private Destinazione destinazione;
     private List<Collo> colli = new ArrayList<>();
     
-    private Stato stato = Stato.APERTA;;
+    private Stato stato = Stato.APERTA;
 
     public Spedizione(Destinazione destinazione, List<Collo> colli) {
         this.id = contId++;
