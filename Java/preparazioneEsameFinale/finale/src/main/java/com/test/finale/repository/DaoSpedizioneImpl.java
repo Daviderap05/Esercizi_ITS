@@ -61,6 +61,7 @@ public class DaoSpedizioneImpl implements DaoSpedizione {
         return trovata;
     }
 
+    // il metodo serve per incrementare nella service gli id da mettere nei colli passati
     @Override
     public Long nextIdCollo() {
         return contIdColli++;
