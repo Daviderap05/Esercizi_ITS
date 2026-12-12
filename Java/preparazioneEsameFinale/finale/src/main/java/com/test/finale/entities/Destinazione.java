@@ -1,13 +1,11 @@
 package com.test.finale.entities;
 
 public class Destinazione {
-    private static Long contId = 1L;
 
     private Long id;
     private String citta;
 
     public Destinazione(String citta) {
-        this.id = contId++;
         this.citta = citta;
     }
 
@@ -15,6 +13,10 @@ public class Destinazione {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+        
     public String getCitta() {
         return citta;
     }

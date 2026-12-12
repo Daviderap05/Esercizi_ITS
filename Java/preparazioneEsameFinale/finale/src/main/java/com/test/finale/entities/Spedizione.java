@@ -6,8 +6,6 @@ import java.util.List;
 import com.test.finale.enums.Stato;
 
 public class Spedizione {
-    private static Long contId = 1L;
-
     private Long id;
 
     private Destinazione destinazione;
@@ -16,13 +14,16 @@ public class Spedizione {
     private Stato stato = Stato.APERTA;
 
     public Spedizione(Destinazione destinazione, List<Collo> colli) {
-        this.id = contId++;
         this.destinazione = destinazione;
         this.colli = colli;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Destinazione getDestinazione() {

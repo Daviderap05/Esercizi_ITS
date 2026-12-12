@@ -3,7 +3,6 @@ package com.test.finale.entities;
 import com.test.finale.exceptions.classes.BadRequestException;
 
 public class Collo {
-    private static Long contId = 1L;
 
     private Long id;
 
@@ -12,13 +11,16 @@ public class Collo {
 
     public Collo(String descrizione, int peso) {
         setPeso(peso);
-        this.id = contId++;
 
         this.descrizione = descrizione;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getDescrizione() {

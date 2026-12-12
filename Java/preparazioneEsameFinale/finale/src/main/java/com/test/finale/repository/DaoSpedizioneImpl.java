@@ -7,21 +7,28 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.test.finale.entities.Spedizione;
-import com.test.finale.exceptions.classes.ConflictException;
 import com.test.finale.exceptions.classes.NotFoundException;
 import com.test.finale.repository.interfaces.DaoSpedizione;
 
 @Repository
-public class DaoSpedizioneImpl implements DaoSpedizione{
+public class DaoSpedizioneImpl implements DaoSpedizione {
 
     private HashMap<Long, Spedizione> mappaSpedizione = new HashMap<>();
 
+    // Gli Id meglio metterli nel Dao. static non serve
+    private Long contIdSpedizioni = 1L;
+    private Long contIdColli = 1L;
+
     @Override
     public Spedizione create(Spedizione spedizione) {
-        if (mappaSpedizione.containsKey(spedizione.getId())) {
-            throw new ConflictException("Spedizione già presente");
-        }
+        /*
+         * Il controllo diventa inutile se gli Id vengono gestiti qui
+         * if (mappaSpedizione.containsKey(spedizione.getId())) {
+         * throw new ConflictException("Spedizione già presente");
+         * }
+        */
 
+        spedizione.setId(contIdSpedizioni++);
         mappaSpedizione.put(spedizione.getId(), spedizione);
 
         return spedizione;
@@ -30,7 +37,7 @@ public class DaoSpedizioneImpl implements DaoSpedizione{
     @Override
     public Spedizione delete(Long idSpedizione) {
         Spedizione trovata = mappaSpedizione.get(idSpedizione);
-        
+
         if (trovata == null) {
             throw new NotFoundException("Spedizione non presente");
         }
@@ -46,11 +53,16 @@ public class DaoSpedizioneImpl implements DaoSpedizione{
     @Override
     public Spedizione selectById(Long idSpedizione) {
         Spedizione trovata = mappaSpedizione.get(idSpedizione);
-        
+
         if (trovata == null) {
             throw new NotFoundException("Spedizione non presente");
         }
 
         return trovata;
+    }
+
+    @Override
+    public Long nextIdCollo() {
+        return contIdColli++;
     }
 }

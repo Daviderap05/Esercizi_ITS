@@ -13,10 +13,23 @@ public class DaoDestinazioneImpl implements DaoDestinazione {
 
     private HashMap<Long, Destinazione> mappaDestinazioni = new HashMap<>();
 
+    // Gli Id meglio metterli nel Dao. static non serve
+    private Long contIdDestinazioni = 1L;
+
     public DaoDestinazioneImpl() {
-        mappaDestinazioni.put(1L, new Destinazione("Roma"));
-        mappaDestinazioni.put(2L, new Destinazione("Firenze"));
-        mappaDestinazioni.put(3L, new Destinazione("Bologna"));
+
+        Destinazione dest1 = new Destinazione("Roma");
+        dest1.setId(contIdDestinazioni++);
+
+        Destinazione dest2 = new Destinazione("Firenze");
+        dest2.setId(contIdDestinazioni++);
+
+        Destinazione dest3 = new Destinazione("Bologna");
+        dest3.setId(contIdDestinazioni++);
+
+        mappaDestinazioni.put(dest1.getId(), dest1);
+        mappaDestinazioni.put(dest2.getId(), dest2);
+        mappaDestinazioni.put(dest3.getId(), dest3);
     }
 
     /*

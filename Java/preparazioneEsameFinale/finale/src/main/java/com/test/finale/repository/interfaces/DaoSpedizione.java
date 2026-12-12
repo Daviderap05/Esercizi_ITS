@@ -12,4 +12,7 @@ public interface DaoSpedizione {
     public Spedizione selectById(Long idSpedizione);
 
     public Spedizione delete(Long idSpedizione);
+
+    // serve per la gestione dell'id del collo
+    public Long nextIdCollo();
 }

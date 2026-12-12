@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import com.test.finale.dto.ColloDto;
 import com.test.finale.dto.SpedizioneDto;
+import com.test.finale.entities.Collo;
 import com.test.finale.entities.Destinazione;
 import com.test.finale.entities.Spedizione;
 import com.test.finale.enums.Stato;
@@ -40,11 +41,15 @@ public class SpedizioneServiceImpl implements SpedizioneService {
             throw new ConflictException("La spedizione risulta chiusa");
         }
 
-        if (colloDto.getPeso() <= 0) {      // è opzionale alla creazione del collo il check viene già fatto
+        if (colloDto.getPeso() <= 0) { // è opzionale alla creazione del collo il check viene già fatto
             throw new BadRequestException("Il peso è negativo o uguale a 0");
         }
+        
+        // Passaggio aggiuntivo per aggiungere l'id al collo che passiamo/creiamo
+        Collo collo = MapperCollo.toEntity(colloDto);
+        collo.setId(daoSped.nextIdCollo());
 
-        spedizione.getColli().add(MapperCollo.toEntity(colloDto));
+        spedizione.getColli().add(collo);
 
         return MapperSpedizione.toDto(spedizione);
     }
@@ -86,9 +91,13 @@ public class SpedizioneServiceImpl implements SpedizioneService {
         Destinazione destinazione = daoDest.selectById(idDestinazione);
 
         Spedizione spedizione = new Spedizione(destinazione, new ArrayList<>());
-        SpedizioneDto spedizioneDto = MapperSpedizione.toDto(spedizione);
+        SpedizioneDto spedizioneDto = MapperSpedizione.toDto(daoSped.create(spedizione));
 
-        daoSped.create(spedizione);
+        // spostato per la gestione degli id
+        // se lo crea il dao l'id della spedizione, per evitare che il dto abbia 
+        // id null prima si mette nel dao e poi si crea il dto da restituire
+
+        // daoSped.create(spedizione);
 
         return spedizioneDto;
     }
