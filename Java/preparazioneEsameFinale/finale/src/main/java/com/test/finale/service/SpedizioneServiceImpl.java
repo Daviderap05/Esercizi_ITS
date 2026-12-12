@@ -60,7 +60,7 @@ public class SpedizioneServiceImpl implements SpedizioneService {
          * evitiamo il doppio return
          * return MapperSpedizione.toDto(spedizione);
          * }
-         */
+        */
 
         spedizione.setStato(Stato.CHIUSA);
         return MapperSpedizione.toDto(spedizione);
@@ -103,7 +103,7 @@ public class SpedizioneServiceImpl implements SpedizioneService {
          * return new HashMap<>(Map.of("Id_Spedizione", idSpedizione, "Num_Colli", 0L,
          * "Peso", 0L));
          * }
-         */
+        */
 
         return new HashMap<>(Map.of( // si può scrivere anche direttamente "return Map.of (...)" lasciandola
                                      // immutabile (nessuno la modifica)
