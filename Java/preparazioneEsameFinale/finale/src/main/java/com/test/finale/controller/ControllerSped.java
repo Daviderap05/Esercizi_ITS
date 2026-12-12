@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.test.finale.dto.ColloDto;
 import com.test.finale.dto.SpedizioneDto;
 import com.test.finale.enums.Stato;
+import com.test.finale.exceptions.classes.BadRequestException;
 import com.test.finale.service.interfaces.SpedizioneService;
 
 @RestController
@@ -46,7 +47,7 @@ public class ControllerSped {
     @PatchMapping(path = "/{idSpedizione}")
     public SpedizioneDto close(@PathVariable Long idSpedizione, @RequestParam Stato stato) {    // lo stato e il check si può mettere anche nel Service
         if (stato != Stato.CHIUSA) {
-            throw new RuntimeException("Stato non valido: è ammesso solo CHIUSA");
+            throw new BadRequestException("Stato non valido: è ammesso solo CHIUSA");
         }
     
         return service.close(idSpedizione);

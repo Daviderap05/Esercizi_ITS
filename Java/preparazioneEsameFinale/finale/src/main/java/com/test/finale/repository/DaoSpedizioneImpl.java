@@ -7,6 +7,8 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.test.finale.entities.Spedizione;
+import com.test.finale.exceptions.classes.ConflictException;
+import com.test.finale.exceptions.classes.NotFoundException;
 import com.test.finale.repository.interfaces.DaoSpedizione;
 
 @Repository
@@ -17,7 +19,7 @@ public class DaoSpedizioneImpl implements DaoSpedizione{
     @Override
     public Spedizione create(Spedizione spedizione) {
         if (mappaSpedizione.containsKey(spedizione.getId())) {
-            throw new RuntimeException("Spedizione già presente");
+            throw new ConflictException("Spedizione già presente");
         }
 
         mappaSpedizione.put(spedizione.getId(), spedizione);
@@ -30,7 +32,7 @@ public class DaoSpedizioneImpl implements DaoSpedizione{
         Spedizione trovata = mappaSpedizione.get(idSpedizione);
         
         if (trovata == null) {
-            throw new RuntimeException("Spedizione non presente");
+            throw new NotFoundException("Spedizione non presente");
         }
 
         return mappaSpedizione.remove(idSpedizione);
@@ -46,7 +48,7 @@ public class DaoSpedizioneImpl implements DaoSpedizione{
         Spedizione trovata = mappaSpedizione.get(idSpedizione);
         
         if (trovata == null) {
-            throw new RuntimeException("Spedizione non presente");
+            throw new NotFoundException("Spedizione non presente");
         }
 
         return trovata;

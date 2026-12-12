@@ -14,6 +14,8 @@ import com.test.finale.dto.SpedizioneDto;
 import com.test.finale.entities.Destinazione;
 import com.test.finale.entities.Spedizione;
 import com.test.finale.enums.Stato;
+import com.test.finale.exceptions.classes.BadRequestException;
+import com.test.finale.exceptions.classes.ConflictException;
 import com.test.finale.mapper.MapperCollo;
 import com.test.finale.mapper.MapperSpedizione;
 import com.test.finale.repository.interfaces.DaoDestinazione;
@@ -35,11 +37,11 @@ public class SpedizioneServiceImpl implements SpedizioneService {
         Spedizione spedizione = daoSped.selectById(idSpedizione);
 
         if (spedizione.getStato() == Stato.CHIUSA) {
-            throw new RuntimeException("La spedizione risulta chiusa");
+            throw new ConflictException("La spedizione risulta chiusa");
         }
 
-        if (colloDto.getPeso() <= 0) { // è opzionale alla creazione del collo il check viene già fatto
-            throw new RuntimeException("Il peso è negativo o uguale a 0");
+        if (colloDto.getPeso() <= 0) {      // è opzionale alla creazione del collo il check viene già fatto
+            throw new BadRequestException("Il peso è negativo o uguale a 0");
         }
 
         spedizione.getColli().add(MapperCollo.toEntity(colloDto));
@@ -51,8 +53,8 @@ public class SpedizioneServiceImpl implements SpedizioneService {
     public SpedizioneDto close(Long idSpedizione) {
         Spedizione spedizione = daoSped.selectById(idSpedizione);
 
-        if (spedizione.getColli().size() < 1) { // valido anche .getColli().isEmpty()
-            throw new RuntimeException("La spedizione non contiene colli");
+        if (spedizione.getColli().size() < 1) {     // valido anche .getColli().isEmpty()
+            throw new ConflictException("La spedizione non contiene colli");
         }
 
         /*
@@ -71,7 +73,7 @@ public class SpedizioneServiceImpl implements SpedizioneService {
         Spedizione spedizione = daoSped.selectById(idSpedizione);
 
         if (spedizione.getStato() == Stato.CHIUSA) {
-            throw new RuntimeException("La spedizione è già conclusa");
+            throw new ConflictException("La spedizione è già conclusa");
         }
 
         daoSped.delete(idSpedizione);

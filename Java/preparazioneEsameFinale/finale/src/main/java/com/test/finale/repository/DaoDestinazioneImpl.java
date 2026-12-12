@@ -5,6 +5,7 @@ import java.util.HashMap;
 import org.springframework.stereotype.Repository;
 
 import com.test.finale.entities.Destinazione;
+import com.test.finale.exceptions.classes.NotFoundException;
 import com.test.finale.repository.interfaces.DaoDestinazione;
 
 @Repository
@@ -30,7 +31,7 @@ public class DaoDestinazioneImpl implements DaoDestinazione {
         Destinazione trovata = mappaDestinazioni.get(idDestinazione);
 
         if (trovata == null) {
-            throw new RuntimeException("Destinazione con id " + idDestinazione + " non trovata.");
+            throw new NotFoundException("Destinazione con id " + idDestinazione + " non trovata.");
         }
 
         return trovata;

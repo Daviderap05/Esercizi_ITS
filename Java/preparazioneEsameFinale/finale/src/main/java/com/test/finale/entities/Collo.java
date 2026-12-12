@@ -1,5 +1,7 @@
 package com.test.finale.entities;
 
+import com.test.finale.exceptions.classes.BadRequestException;
+
 public class Collo {
     private static Long contId = 1L;
 
@@ -35,7 +37,7 @@ public class Collo {
         if (peso > 0) {
             this.peso = peso;
         } else {
-            throw new RuntimeException("Errore inserire un intero positivo.");
+            throw new BadRequestException("Errore inserire un intero positivo.");
         }
     }
 }
