@@ -1,9 +1,10 @@
 {
   "java.project.sourcePaths": [],
-  "java.jdt.ls.java.home": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2",
-  "maven.executable.path": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/apache-maven-3.9.16/bin/mvn",
+  "java.jdt.ls.java.home": "/usr/lib/jvm/java-25-openjdk-amd64",
+  "maven.executable.path": "/home/its/ITS_Studio/its_docker/Esercizi_ITS/Esercizi_ITS/Java/.tools/apache-maven-3.9.9/bin/mvn",
   "terminal.integrated.env.linux": {
-    "JAVA_HOME": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2",
-    "PATH": "/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/jdk-25.0.5.1+2/bin:/home/davide/progetti/personali/Esercizi_ITS/Java/.tools/apache-maven-3.9.16/bin:${env:PATH}"
-  }
+    "JAVA_HOME": "/usr/lib/jvm/java-25-openjdk-amd64",
+    "PATH": "/usr/lib/jvm/java-25-openjdk-amd64/bin:/home/its/ITS_Studio/its_docker/Esercizi_ITS/Esercizi_ITS/Java/.tools/apache-maven-3.9.9/bin:${env:PATH}"
+  },
+  "java.compile.nullAnalysis.mode": "disabled"
 }
